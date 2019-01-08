@@ -12,4 +12,17 @@ The serial version can be built in two ways:
 
 At present, mode #2 only supports the POSIX module.  All other modules should be disabled at configure-time using
 
-    ./configure --disable-mpiio-mod --disable-stdio-mod --disable-pnetcdf-mod --disable-bgq-mod --disable-lustre-mod
+    ./configure --disable-mpiio-mod \
+                --disable-stdio-mod \
+                --disable-pnetcdf-mod \
+                --disable-bgq-mod \
+                --disable-lustre-mod \
+                --disable-dxt-mod \
+                --without-mpi \
+                ...
+
+Then to profile an application,
+
+    LD_PRELOAD=$PWD/lib/libdarshan.so DARSHAN_ENABLE_NONMPI=1 ./path/to/my.exe
+
+Do _not_ define `DARSHAN_ENABLE_NONMPI=1` globally, as this will create Darshan logs for _everything_ including basic commands like `ls`.
