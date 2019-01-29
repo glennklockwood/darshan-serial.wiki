@@ -1,3 +1,19 @@
+## Quick Start
+
+    $ git clone git@github.com:glennklockwood/darshan-serial
+    $ cd darshan-serial/darshan-runtime
+    $ autoreconf -ivf
+    $ ./configure --with-log-path-by-env=PWD --with-jobid-env=RANDOM --with-mem-align=8 --disable-mpiio-mod --disable-stdio-mod --disable-pnetcdf-mod --disable-dxt-mod --disable-bgq-mod --disable-lustre-mod --without-mpi CC=gcc
+    $ make
+
+This will install serial Darshan in darshan-serial/install.  Then to use it,
+
+    $ LD_PRELOAD=/path/to/darshan-serial/darshan-runtime/lib/libdarshan.so DARSHAN_ENABLE_NONMPI=1 ./path/to/my.exe
+
+Your `my.exe` will run and create a Darshan log in `$PWD`.  Regular old `darshan-parser` can be used to parse the logfile.
+
+## Serial Darshan
+
 This repository contains two branches:
 
 - _serial_, which is a version of Darshan which can be compiled without MPI.  This is the default branch.
